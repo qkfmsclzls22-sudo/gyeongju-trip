@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 // 굵은 고딕 한글(Pretendard)과 넓은 영문 디스플레이(Archivo)를 사이트에서 직접 제공합니다.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@fontsource-variable/archivo/wdth.css";
@@ -27,6 +28,9 @@ export const metadata: Metadata = {
   },
 };
 
+// 방문자 통계(구글 애널리틱스 GA4) 측정 ID. AR 웹콘텐츠(silla-ar)와 같은 ID를 씁니다.
+const GA_MEASUREMENT_ID = "G-70BR5MP80H";
+
 export const viewport: Viewport = {
   themeColor: "#1a1c20",
 };
@@ -42,6 +46,16 @@ export default function RootLayout({
         {children}
         <TravelChatWidget />
         <MotionRoot />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   );
